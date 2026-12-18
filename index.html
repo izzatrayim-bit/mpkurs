@@ -75,6 +75,9 @@ td{padding:10px 12px;border-top:1px solid var(--line);vertical-align:top}
 .quiz>b{color:var(--ac);font-size:12px;letter-spacing:.08em;text-transform:uppercase}.quiz ol{margin-top:8px}.quiz li{margin-bottom:6px}.quiz .spoiler{display:block;margin-top:4px;padding:4px 8px}
 .sum{background:#4aa3ff12;border:1px solid #4aa3ff40;border-radius:14px;padding:14px;margin:16px 0}.sum b{color:#4aa3ff;font-size:12px;letter-spacing:.08em;text-transform:uppercase}.sum ul{margin-top:8px}
 .tabs{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin:4px 0 16px}.tab{background:var(--card);border:1px solid var(--line);color:var(--tx);border-radius:12px;padding:12px 8px;font:inherit;font-weight:600;font-size:14px;cursor:pointer}.tab.on{background:var(--ac);color:#0b0b0f;border-color:var(--ac)}
+.vcard{display:flex;gap:14px;align-items:center;background:linear-gradient(135deg,#c8f25a22,#4aa3ff18);border:1px solid #c8f25a55;border-radius:14px;padding:14px;cursor:pointer;text-align:left;color:inherit;font:inherit;width:100%;margin-bottom:14px}
+.vcard .num{background:var(--ac);color:#0b0b0f}
+.vid{display:block;width:100%;aspect-ratio:16/9;background:#000;border:1px solid var(--line);border-radius:14px;margin:14px 0}
 .hide{display:none!important}
 @media (prefers-reduced-motion:no-preference){.fade{animation:f .35s ease both}@keyframes f{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}}
 </style>
@@ -97,6 +100,7 @@ td{padding:10px 12px;border-top:1px solid var(--line);vertical-align:top}
 
   <div id="main" class="hide">
     <div class="prog"><div class="row"><span>O'zlashtirildi</span><b id="pc">0 / 10</b></div><div class="bar"><i id="pb"></i></div></div>
+    <div id="vids"></div>
     <div id="list" class="list"></div>
   </div>
   <p class="disc" id="disc"></p>
@@ -120,6 +124,7 @@ const C={
  cr:{B:BLOB3,M:META3,ck:"mp_code_cr",dk:"mp_done_cr",h:'Kripto: <span>noldan</span><br>xavfsiz savdogacha',sub:"10 ta dars: Bitcoin va blokcheyndan qonuniy birjada ro'yxatdan o'tish, hamyon xavfsizligi, tahlil va risk menejmentgacha. Har darsda misollar, test va amaliy topshiriq.",disc:"Kriptovalyuta juda yuqori xavfli aktiv. Darslik ta'lim uchun, moliyaviy yoki yuridik maslahat emas. O'zbekistonda kripto operatsiyalarini faqat litsenziyali provayderlar orqali amalga oshiring."}
 };
 let K=/kripto|crypto|#cr/i.test(location.hash)?"cr":/aksiya|stock|#st/i.test(location.hash)?"st":(store.get("mp_tab")||"fx");if(!C[K])K="fx";
+const VIDS={fx:[{t:"Fibonacci darajalari",s:"Oltin zona, kirish, stop loss va take profit",min:"2:15",src:"video/fx-strategiya-1-fibonacci.mp4"}]};
 const LS={},DONE={};
 let L=null,cur=0,done=new Set();
 const ub=b=>Uint8Array.from(atob(b),c=>c.charCodeAt(0));
@@ -150,10 +155,28 @@ function renderList(){
   const M=C[K].M;
   $("list").innerHTML=M.map((m,i)=>`<button class="item ${done.has(i)?"done":""}" data-i="${i}"><div class="num">${done.has(i)?"✓":i+1}</div><div><h4>${m.t}</h4><p>${m.s} · ${m.min} daq</p></div><span class="arr">›</span></button>`).join("");
   $("list").querySelectorAll(".item").forEach(b=>b.onclick=()=>open(+b.dataset.i));
+  const V=VIDS[K]||[];
+  $("vids").innerHTML=V.length?`<button class="vcard" id="vopen"><div class="num">▶</div><div><h4>Videodarsliklar · Strategiyalar</h4><p>${V.length} ta video · Fibonacci, EMA va boshqa instrumentlar</p></div><span class="arr">›</span></button>`:"";
+  if(V.length)$("vopen").onclick=openVideos;
   $("pc").textContent=done.size+" / 10";$("pb").style.width=(done.size*10)+"%";
 }
+function vmode(on){document.querySelector(".foot").classList.toggle("hide",on)}
+function openVideos(){
+  const V=VIDS[K]||[];vmode(true);
+  $("tt").textContent="Videodarsliklar";
+  $("lesson").innerHTML=`<div class="kicker">Strategiyalar</div><h2>Videodarsliklar</h2><div class="meta">Instrumentlarni amalda ishlatish</div><div class="list">`+
+    V.map((v,j)=>`<button class="item" data-j="${j}"><div class="num">${j+1}</div><div><h4>${v.t}</h4><p>${v.s} · ${v.min}</p></div><span class="arr">›</span></button>`).join("")+`</div>`;
+  $("home").classList.add("hide");$("view").classList.remove("hide");window.scrollTo(0,0);
+  $("lesson").querySelectorAll(".item").forEach(b=>b.onclick=()=>openVideo(+b.dataset.j));
+}
+function openVideo(j){
+  const v=(VIDS[K]||[])[j];vmode(true);
+  $("tt").textContent="Video · "+(j+1);
+  $("lesson").innerHTML=`<div class="kicker">Strategiya · ${j+1}-video</div><h2>${v.t}</h2><div class="meta">${v.s} · ${v.min}</div><video class="vid" controls playsinline preload="metadata" controlslist="nodownload" src="${v.src}"></video><button class="btn ghost" id="vback">← Videolar ro'yxati</button>`;
+  window.scrollTo(0,0);$("vback").onclick=openVideos;
+}
 function open(i){
-  cur=i;const l=L[i];
+  cur=i;const l=L[i];vmode(false);
   $("tt").textContent=({fx:"Forex · ",st:"Aksiya · ",cr:"Kripto · "})[K]+(i+1)+" / 10";
   $("lesson").innerHTML=`<div class="kicker">${i+1}-dars</div><h2>${l.t}</h2><div class="meta">${l.s} · ${l.min} daqiqa</div>${l.html}`;
   $("home").classList.add("hide");$("view").classList.remove("hide");$("lesson").classList.add("fade");
@@ -200,7 +223,7 @@ function calc(){
     const v=s>0?(b*r/100)/(s*p):0;$("co").textContent=isFinite(v)?(Math.floor(v*100)/100).toFixed(2):"0.00";};
   ["cb","cr","cp","cs"].forEach(id=>{if($(id))$(id).oninput=f});f();
 }
-$("bk").onclick=()=>{$("view").classList.add("hide");$("home").classList.remove("hide");renderList();window.scrollTo(0,0)};
+$("bk").onclick=()=>{vmode(false);$("view").classList.add("hide");$("home").classList.remove("hide");renderList();window.scrollTo(0,0)};
 $("dn").onclick=()=>{done.add(cur);store.set(C[K].dk,JSON.stringify([...done]));$("dn").textContent="Bajarildi ✓"};
 $("nx").onclick=()=>open(cur+1);
 $("unlock").onclick=()=>tryCode($("code").value);
