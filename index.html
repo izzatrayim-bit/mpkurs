@@ -124,7 +124,7 @@ const C={
  cr:{B:BLOB3,M:META3,ck:"mp_code_cr",dk:"mp_done_cr",h:'Kripto: <span>noldan</span><br>xavfsiz savdogacha',sub:"10 ta dars: Bitcoin va blokcheyndan qonuniy birjada ro'yxatdan o'tish, hamyon xavfsizligi, tahlil va risk menejmentgacha. Har darsda misollar, test va amaliy topshiriq.",disc:"Kriptovalyuta juda yuqori xavfli aktiv. Darslik ta'lim uchun, moliyaviy yoki yuridik maslahat emas. O'zbekistonda kripto operatsiyalarini faqat litsenziyali provayderlar orqali amalga oshiring."}
 };
 let K=/kripto|crypto|#cr/i.test(location.hash)?"cr":/aksiya|stock|#st/i.test(location.hash)?"st":(store.get("mp_tab")||"fx");if(!C[K])K="fx";
-const VIDS={fx:[{t:"Fibonacci darajalari",s:"Oltin zona, kirish, stop loss va take profit",min:"2:15",src:"video/fx-strategiya-1-fibonacci.mp4"}]};
+const VIDS={fx:[{t:"Fibonacci darajalari",s:"Oltin zona, kirish, stop loss va take profit",min:"2:15",src:"video/fx-strategiya-1-fibonacci.mp4"},{t:"Support va Resistance",s:"Darajalarni çizish, rol almaşinuvi, kirish va stop loss",min:"2:14",src:"video/fx-strategiya-2-support-resistance.mp4"}]};
 const LS={},DONE={};
 let L=null,cur=0,done=new Set();
 const ub=b=>Uint8Array.from(atob(b),c=>c.charCodeAt(0));
@@ -156,7 +156,7 @@ function renderList(){
   $("list").innerHTML=M.map((m,i)=>`<button class="item ${done.has(i)?"done":""}" data-i="${i}"><div class="num">${done.has(i)?"✓":i+1}</div><div><h4>${m.t}</h4><p>${m.s} · ${m.min} daq</p></div><span class="arr">›</span></button>`).join("");
   $("list").querySelectorAll(".item").forEach(b=>b.onclick=()=>open(+b.dataset.i));
   const V=VIDS[K]||[];
-  $("vids").innerHTML=V.length?`<button class="vcard" id="vopen"><div class="num">▶</div><div><h4>Videodarsliklar · Strategiyalar</h4><p>${V.length} ta video · Fibonacci, EMA va boshqa instrumentlar</p></div><span class="arr">›</span></button>`:"";
+  $("vids").innerHTML=V.length?`<button class="vcard" id="vopen"><div class="num">▶</div><div><h4>Videodarsliklar · Strategiyalar</h4><p>${V.length} ta video · Fibonacci, Support & Resistance va boshqa instrumentlar</p></div><span class="arr">›</span></button>`:"";
   if(V.length)$("vopen").onclick=openVideos;
   $("pc").textContent=done.size+" / 10";$("pb").style.width=(done.size*10)+"%";
 }
