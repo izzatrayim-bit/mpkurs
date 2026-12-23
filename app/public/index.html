@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Marketpluse · Forex, Aksiya va Kripto darsliklari</title>
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0b0b0f;--card:#14141b;--card2:#1b1b24;--line:#2a2a35;--tx:#ececf1;--mu:#8b8b99;--ac:#c8f25a;--g:#26a69a;--r:#ef5350}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{background:var(--bg);color:var(--tx);font-family:"Space Grotesk",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+body{background-image:radial-gradient(#ffffff10 1px,transparent 1px);background-size:18px 18px;min-height:100vh}
+.wrap{max-width:560px;margin:0 auto;padding:20px 16px 90px}
+.brand{display:flex;align-items:center;gap:10px;margin-bottom:18px}
+.logo{width:34px;height:34px;border-radius:9px;background:var(--ac);display:grid;place-items:center;color:#0b0b0f;font-weight:700}
+.brand b{font-size:15px;letter-spacing:.04em}.brand small{display:block;color:var(--mu);font-size:11px}
+h1{font-size:28px;line-height:1.1;margin:6px 0 8px}h1 span{color:var(--ac)}
+.sub{color:var(--mu);font-size:14px;line-height:1.5}
+.prog{margin:18px 0 20px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px}
+.prog .row{display:flex;justify-content:space-between;font-size:13px;color:var(--mu);margin-bottom:8px}.prog .row b{color:var(--tx)}
+.bar{height:8px;background:var(--card2);border-radius:99px;overflow:hidden}.bar i{display:block;height:100%;width:0;background:var(--ac);border-radius:99px;transition:width .4s}
+.list{display:grid;gap:10px}
+.item{display:flex;gap:14px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;cursor:pointer;text-align:left;color:inherit;font:inherit;width:100%}
+.item:active{transform:scale(.99)}
+.num{flex:none;width:40px;height:40px;border-radius:11px;background:var(--card2);display:grid;place-items:center;font-weight:700;color:var(--ac)}
+.item.done .num{background:var(--ac);color:#0b0b0f}
+.item h4{font-size:15px;font-weight:600}.item p{font-size:12px;color:var(--mu);margin-top:3px}
+.item .arr{margin-left:auto;color:var(--mu)}
+/* gate */
+.gate{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px;margin-top:22px}
+.gate h3{font-size:18px;margin-bottom:6px}.gate p{color:var(--mu);font-size:13px;line-height:1.5;margin-bottom:14px}
+input,select{width:100%;background:var(--card2);border:1px solid var(--line);color:var(--tx);border-radius:11px;padding:13px 14px;font:inherit;font-size:16px;outline:none}
+input:focus,select:focus{border-color:var(--ac)}
+.btn{display:block;width:100%;margin-top:12px;background:var(--ac);color:#0b0b0f;border:0;border-radius:12px;padding:14px;font:inherit;font-weight:700;font-size:15px;cursor:pointer;text-align:center;text-decoration:none}
+.btn.ghost{background:transparent;color:var(--tx);border:1px solid var(--line)}
+.err{color:var(--r);font-size:13px;margin-top:10px;min-height:18px}
+/* lesson */
+.top{position:sticky;top:0;z-index:5;background:#0b0b0fe8;backdrop-filter:blur(8px);border-bottom:1px solid var(--line);padding:10px 16px;display:flex;align-items:center;gap:10px}
+.back{background:var(--card2);border:1px solid var(--line);color:var(--tx);border-radius:10px;padding:8px 12px;font:inherit;font-size:13px;cursor:pointer}
+.top .tt{font-size:13px;color:var(--mu)}
+.lesson{max-width:560px;margin:0 auto;padding:18px 16px 110px}
+.kicker{color:var(--ac);font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase}
+.lesson h2{font-size:26px;line-height:1.15;margin:6px 0 6px}
+.lesson .meta{color:var(--mu);font-size:12px;margin-bottom:16px}
+.lesson h3{font-size:17px;margin:24px 0 10px}
+.lesson p,.lesson li{font-size:15px;line-height:1.6;color:#d6d6de}
+.lesson .lead{font-size:16.5px;color:var(--tx);border-left:3px solid var(--ac);padding-left:12px;margin-bottom:6px}
+.lesson ol,.lesson ul{padding-left:20px;display:grid;gap:6px}
+.fig{display:block;width:100%;height:auto;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;margin:16px 0}
+.tw{overflow-x:auto;margin:14px 0;border:1px solid var(--line);border-radius:12px}
+table{border-collapse:collapse;width:100%;font-size:13.5px}
+th{background:var(--card2);color:var(--mu);font-weight:600;text-align:left;padding:10px 12px;font-size:12px}
+td{padding:10px 12px;border-top:1px solid var(--line);vertical-align:top}
+.note{font-size:12.5px!important;color:var(--mu)!important;margin:8px 0}
+.warn{background:#ef535014;border:1px solid #ef535040;border-radius:12px;padding:12px 14px;margin:14px 0;font-size:14px;line-height:1.55}
+.task{background:#c8f25a12;border:1px solid #c8f25a45;border-radius:14px;padding:14px;margin:24px 0 8px}
+.task b{color:var(--ac);font-size:12px;letter-spacing:.08em;text-transform:uppercase}.task p{margin-top:6px}
+.checks{list-style:none;padding:0!important}.checks li{position:relative;padding-left:28px}
+.checks li:before{content:"";position:absolute;left:0;top:4px;width:16px;height:16px;border-radius:5px;border:2px solid var(--ac)}
+.formula{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px;font-weight:600;text-align:center;font-size:14.5px;margin:10px 0}
+.cta{display:block;text-align:center;background:var(--ac);color:#0b0b0f;font-weight:700;padding:14px;border-radius:12px;text-decoration:none;margin:14px 0 6px}
+.spoiler{background:var(--card2);color:transparent;border-radius:5px;padding:0 4px;cursor:pointer}.spoiler.on{color:var(--ac)}
+.calc{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;margin:16px 0;display:grid;gap:10px}
+.calc label{font-size:12px;color:var(--mu);display:grid;gap:5px}
+.calc .res{font-size:18px;font-weight:700}.calc .res span{color:var(--ac)}
+.foot{position:fixed;bottom:0;left:0;right:0;background:#0b0b0fee;backdrop-filter:blur(8px);border-top:1px solid var(--line);padding:10px 16px calc(10px + env(safe-area-inset-bottom))}
+.foot .in{max-width:560px;margin:0 auto;display:flex;gap:10px}.foot .btn{margin:0}
+.disc{color:var(--mu);font-size:11.5px;line-height:1.5;margin-top:22px;text-align:center}
+.ex{background:var(--card);border:1px solid var(--line);border-left:3px solid #4aa3ff;border-radius:12px;padding:12px 14px;margin:14px 0}
+.ex b{color:#4aa3ff;font-size:12px;letter-spacing:.06em;text-transform:uppercase}.ex p{margin-top:6px;font-size:14.5px}
+.mist{list-style:none;padding:0!important}.mist li{position:relative;padding-left:24px}.mist li:before{content:"✕";position:absolute;left:2px;top:0;color:var(--r);font-weight:700}
+.quiz{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;margin:20px 0}
+.quiz>b{color:var(--ac);font-size:12px;letter-spacing:.08em;text-transform:uppercase}.quiz ol{margin-top:8px}.quiz li{margin-bottom:6px}.quiz .spoiler{display:block;margin-top:4px;padding:4px 8px}
+.sum{background:#4aa3ff12;border:1px solid #4aa3ff40;border-radius:14px;padding:14px;margin:16px 0}.sum b{color:#4aa3ff;font-size:12px;letter-spacing:.08em;text-transform:uppercase}.sum ul{margin-top:8px}
+.tabs{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin:4px 0 16px}.tab{background:var(--card);border:1px solid var(--line);color:var(--tx);border-radius:12px;padding:12px 8px;font:inherit;font-weight:600;font-size:14px;cursor:pointer}.tab.on{background:var(--ac);color:#0b0b0f;border-color:var(--ac)}
+.vcard{display:flex;gap:14px;align-items:center;background:linear-gradient(135deg,#c8f25a22,#4aa3ff18);border:1px solid #c8f25a55;border-radius:14px;padding:14px;cursor:pointer;text-align:left;color:inherit;font:inherit;width:100%;margin-bottom:14px}
+.vcard .num{background:var(--ac);color:#0b0b0f}
+.vid{display:block;width:100%;aspect-ratio:16/9;background:#000;border:1px solid var(--line);border-radius:14px;margin:14px 0}
+.hide{display:none!important}
+@media (prefers-reduced-motion:no-preference){.fade{animation:f .35s ease both}@keyframes f{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}}
+.gate b{color:var(--ac)}.adm{margin-bottom:14px}.atabs{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin:14px 0}.atabs .tab{font-size:13px;padding:11px 4px}
+.u{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;margin-bottom:10px}.u h4{font-size:15px;overflow-wrap:anywhere}.u p{font-size:12.5px;color:var(--mu);margin-top:4px;line-height:1.5;overflow-wrap:anywhere}
+.u .bt{display:flex;gap:8px;margin-top:11px;flex-wrap:wrap}.sb{flex:1;min-width:110px;min-height:44px;border-radius:10px;border:1px solid var(--line);background:var(--card2);color:var(--tx);font:inherit;font-size:13.5px;font-weight:600;cursor:pointer}
+.sb.y{background:var(--ac);color:#0b0b0f;border-color:var(--ac)}.sb.x{color:var(--r);border-color:#ef535055}.sb:disabled{opacity:.5}
+.tg{display:inline-block;font-size:11.5px;border-radius:99px;padding:3px 9px;margin:6px 6px 0 0;background:var(--card2);color:var(--mu)}.tg.active{background:#26a69a2b;color:#5fd6ca}.tg.pending{background:#c8f25a22;color:var(--ac)}.tg.blocked{background:#ef535022;color:#ff8683}
+.ck{display:flex;gap:8px;margin:10px 0}.ck label{flex:1;display:flex;gap:7px;align-items:center;justify-content:center;background:var(--card2);border:1px solid var(--line);border-radius:10px;min-height:44px;font-size:13.5px}.ck input{width:auto}
+.fl{font-size:12.5px;color:var(--mu);display:grid;gap:5px;margin-top:10px}.kc{font-family:ui-monospace,monospace;font-size:14.5px;color:var(--ac);overflow-wrap:anywhere}.big{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:12px}.big div{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px;text-align:center;font-size:11.5px;color:var(--mu)}.big b{display:block;font-size:20px;color:var(--tx)}
+</style>
+</head>
+<body>
+<div id="home" class="wrap fade">
+  <div class="brand"><div class="logo">M</div><div><b>MARKETPLUSE</b><small>Trading community</small></div></div>
+  <div class="tabs"><button class="tab" data-k="fx">💱 Forex</button><button class="tab" data-k="st">📈 Aksiya</button><button class="tab" data-k="cr">₿ Kripto</button></div>
+  <h1 id="h1"></h1>
+  <p class="sub" id="sub"></p>
+
+  <button id="aopen" class="vcard adm hide"><div class="num">⚙</div><div><h4>Boshqaruv</h4><p id="acount" style="font-size:12px;color:var(--mu);margin-top:3px">So'rovlar, foydalanuvchilar, kalitlar</p></div><span class="arr">›</span></button>
+  <div id="gate" class="gate hide"></div>
+
+  <div id="main" class="hide">
+    <div class="prog"><div class="row"><span>O'zlashtirildi</span><b id="pc">0 / 10</b></div><div class="bar"><i id="pb"></i></div></div>
+    <div id="vids"></div>
+    <div id="list" class="list"></div>
+  </div>
+  <p class="disc" id="disc"></p>
+</div>
+
+<div id="admin" class="hide"><div class="top"><button class="back" id="abk">← Darslik</button><span class="tt">Boshqaruv</span></div><div class="wrap" id="abody"></div></div>
+
+<div id="view" class="hide">
+  <div class="top"><button class="back" id="bk">← Darslar</button><span class="tt" id="tt"></span></div>
+  <article id="lesson" class="lesson"></article>
+  <div class="foot"><div class="in"><button class="btn" id="dn">Bajardim ✓</button><button class="btn ghost" id="nx">Keyingi →</button></div></div>
+</div>
+
+<script>
+const _BLOB=0, META=[{"t": "Forex nima", "s": "Bozor, juftliklar, sessiyalar, narx nimadan harakatlanadi", "min": 35}, {"t": "Asosiy atamalar", "s": "Pip, lot, spred, leverage, marja, order turlari", "min": 45}, {"t": "Broker va ro'yxatdan o'tish", "s": "Exness, KYC, hisob turlari, xavfsizlik", "min": 35}, {"t": "MetaTrader 5 va TradingView", "s": "O'rnatish, interfeys, bitim ochish va boshqarish", "min": 40}, {"t": "Grafik o'qish", "s": "Yapon shamlari, patternlar, tuzilma, darajalar", "min": 70}, {"t": "Texnik indikatorlar", "s": "EMA, RSI, ATR, Fibonachchi, divergensiya", "min": 45}, {"t": "Fundamental tahlil", "s": "Markaziy banklar, kalendar, oltin omillari", "min": 40}, {"t": "Risk menejment", "s": "1% qoidasi, lot hisoblash, R:R, drawdown", "min": 50}, {"t": "Strategiya va savdo rejasi", "s": "EMA qaytishi strategiyasi, backtest", "min": 50}, {"t": "Birinchi bitim va psixologiya", "s": "Kundalik tartib, jurnal, real hisobga o'tish", "min": 45}];
+const _BLOB2=0, META2=[{"t": "Aksiya nima", "s": "Kompaniyaga egalik, daromad manbalari, narx nimadan harakatlanadi", "min": 35}, {"t": "Birjalar va indekslar", "s": "NYSE, NASDAQ, tiker, S&amp;P 500, savdo vaqti", "min": 35}, {"t": "Broker va ro'yxatdan o'tish", "s": "Interactive Brokers, hujjatlar, W-8BEN, hisobni to'ldirish", "min": 40}, {"t": "Buyurtma turlari", "s": "Bid/Ask, market, limit, stop, trailing stop, IBKR'da buyurtma", "min": 40}, {"t": "Fundamental tahlil", "s": "Hisobotlar, EPS, P/E, marja, qarz, hisobot mavsumi", "min": 50}, {"t": "Texnik tahlil", "s": "Shamlar, trend, darajalar, hajm, MA50/MA200, RSI, gap", "min": 50}, {"t": "ETF va indeks fondlar", "s": "SPY, VOO, QQQ, expense ratio, DCA, murakkab foiz", "min": 40}, {"t": "Risk menejment va portfel", "s": "1–2% qoidasi, pozitsiya hajmi, R:R, diversifikatsiya, margin", "min": 50}, {"t": "Strategiyalar va psixologiya", "s": "Buy&amp;Hold, dividend, growth, value, swing; FOMO, jurnal", "min": 45}, {"t": "Amaliyot: birinchi investitsiya", "s": "Demo, birinchi xarid, chek-list, haftalik tartib, soliq", "min": 45}];
+const _BLOB3=0, META3=[{"t": "Kriptovalyuta nima", "s": "Pul tarixi, Bitcoin, nega qiymatga ega, qaysi muammoni hal qiladi", "min": 35}, {"t": "Blokcheyn va asosiy tangalar", "s": "Blokcheyn, mayning, BTC, ETH, stablecoin, altcoin, kapitalizatsiya", "min": 40}, {"t": "Qonuniy birja va ro'yxatdan o'tish", "s": "O'zbekiston qoidalari, litsenziyali birja, KYC, xavfsizlik", "min": 40}, {"t": "Hamyonlar va xavfsizlik", "s": "Custodial va non-custodial, seed phrase, sovuq hamyon, firibgarlik turlari", "min": 40}, {"t": "Birjada savdo", "s": "Spot, buyurtmalar kitobi, market/limit/stop, komissiya, fyuchers xavfi", "min": 40}, {"t": "Kriptoda texnik tahlil", "s": "24/7 grafik, trend, darajalar, hajm, MA, RSI, BTC ta'siri, sikllar", "min": 50}, {"t": "Loyihalarni tahlil qilish", "s": "Tokenomika, emissiya va unlock, foydalanish, jamoa, ogohlantiruvchi belgilar", "min": 45}, {"t": "Risk menejment", "s": "Pozitsiya hajmi, volatillik, likvidatsiya, portfel tuzilishi, DCA", "min": 45}, {"t": "Strategiyalar va psixologiya", "s": "HODL, DCA, swing, steyking, FOMO, hype, savdo jurnali", "min": 40}, {"t": "Amaliyot va qonunchilik", "s": "Birinchi xarid, chek-list, haftalik tartib, javobgarlik, yo'l xaritasi", "min": 40}];
+const $=s=>document.getElementById(s);
+const store={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
+const C={
+ fx:{M:META,ck:"mp_code",dk:"mp_done",h:'Forex: <span>noldan</span><br>savdogacha',sub:"10 ta dars: ro'yxatdan o'tishdan birinchi bitimgacha. Har darsda sxemalar va amaliy topshiriq.",disc:"Forex yuqori xavfli faoliyat. Darslik ta'lim uchun, moliyaviy maslahat emas. Faqat yo'qotishga tayyor bo'lgan pul bilan savdo qiling."},
+ st:{M:META2,ck:"mp_code_st",dk:"mp_done_st",h:'Aksiya bozori: <span>noldan</span><br>investorgacha',sub:"10 ta dars: aksiya nimaligidan Interactive Brokers'da ro'yxatdan o'tish va birinchi investitsiyagacha. Har darsda misollar, test va amaliy topshiriq.",disc:"Aksiya bozori xavfli faoliyat. Darslik ta'lim uchun, moliyaviy maslahat emas. Faqat yo'qotishga tayyor bo'lgan pul bilan investitsiya qiling."},
+ cr:{M:META3,ck:"mp_code_cr",dk:"mp_done_cr",h:'Kripto: <span>noldan</span><br>xavfsiz savdogacha',sub:"10 ta dars: Bitcoin va blokcheyndan qonuniy birjada ro'yxatdan o'tish, hamyon xavfsizligi, tahlil va risk menejmentgacha. Har darsda misollar, test va amaliy topshiriq.",disc:"Kriptovalyuta juda yuqori xavfli aktiv. Darslik ta'lim uchun, moliyaviy yoki yuridik maslahat emas. O'zbekistonda kripto operatsiyalarini faqat litsenziyali provayderlar orqali amalga oshiring."}
+};
+let K=/kripto|crypto|#cr/i.test(location.hash)?"cr":/aksiya|stock|#st/i.test(location.hash)?"st":(store.get("mp_tab")||"fx");if(!C[K])K="fx";
+const VIDS={fx:[{t:"Fibonacci darajalari",s:"Oltin zona, kirish, stop loss va take profit",min:"2:15",src:"video/fx-strategiya-1-fibonacci.mp4"},{t:"Support va Resistance",s:"Darajalarni çizish, rol almaşinuvi, kirish va stop loss",min:"2:14",src:"video/fx-strategiya-2-support-resistance.mp4"}],st:[{t:"P/E: aksiya qimmatmi yoki arzon",s:"Formula, ikkita kompaniya misoli, uç qadam va qiymat tuzoği",min:"2:06",src:"video/st-video-1-pe-koeffitsiyenti.mp4"},{t:"Aksiyani qaçon oliş va qaçon sotiş",s:"Uç şart, kiriş nuqtasi, sotişning tört sababi va savdo rejasi",min:"2:01",src:"video/st-video-2-qachon-olish-sotish.mp4"},{t:"Halol aksiyalar: Musaffa’da tekşiriş",s:"Faoliyat turi, 30/30/5 qoidasi, saytda tekşiriş va poklaş",min:"2:20",src:"video/st-video-3-halol-aksiyalar-musaffa.mp4"},{t:"Pozitsiya hajmi: bitta savdoga qança pul",s:"Zarar matematikasi, 1–2% qoidasi va uç qadamli hisob",min:"1:49",src:"video/st-video-4-pozitsiya-hajmi.mp4"},{t:"Hisobot mavsumi: nega aksiya tuşadi",s:"Daromad, EPS, prognoz, gep xavfi va uç qoida",min:"1:54",src:"video/st-video-5-hisobot-mavsumi.mp4"},{t:"Oyiga $100: murakkab foiz kuçi",s:"10, 20 va 30 yillik hisob, xavflar va boşlaş uçun tört qadam",min:"1:45",src:"video/st-video-6-oyiga-100-dollar.mp4"}]};
+const VT={fx:{k:"Strategiyalar",o:"Strategiya",d:"Fibonacci, Support & Resistance va boshqa instrumentlar",m:"Instrumentlarni amalda ishlatish"},st:{k:"Aksiya tahlili",o:"Aksiya",d:"P/E, oliş va sotiş vaqti, halol aksiyalar, risk",m:"Aksiyani amalda tahlil qilish"}};
+const LS={},DONE={};
+let L=null,cur=0,done=new Set();
+const W=window.Telegram&&Telegram.WebApp,INIT=W?W.initData:"";
+if(W&&INIT){W.ready();W.expand();try{W.setHeaderColor("#0b0b0f");W.setBackgroundColor("#0b0b0f")}catch(e){}}
+const E=s=>String(s??"").replace(/[&<>"']/g,c=>"&#"+c.charCodeAt(0)+";");
+let ME={owner:false,access:{}},NET="";
+async function api(p,b){
+  const r=await fetch("/api/"+p,{method:"POST",headers:{"content-type":"application/json","x-init":INIT},body:JSON.stringify(b||{})});
+  let j={};try{j=await r.json()}catch(e){}
+  if(!r.ok){const e=new Error(j.error==="auth"?"Sessiya eskirgan. Darslikni yopib, botdan qayta oching.":j.error||"Xatolik. Qayta urinib ko'ring.");e.status=r.status;throw e}
+  return j;
+}
+const may=k=>ME.owner||ME.access[k]==="active";
+async function sync(){
+  if(!INIT){NET="tg";return}
+  try{const m=await api("me");NET="";const lost=Object.keys(LS).some(k=>!(m.owner||m.access[k]==="active")),was=may(K);ME=m;ME.ok=true;
+    if(lost){for(const k in LS)if(!may(k))delete LS[k];document.querySelectorAll("video").forEach(v=>v.pause());vmode(false);$("lesson").innerHTML="";$("view").classList.add("hide");$("home").classList.remove("hide");showCourse(K)}
+    else if(!was&&may(K)&&!$("home").classList.contains("hide"))showCourse(K);
+  }catch(e){if(!ME.ok||e.status===401)NET=e.message}
+  $("aopen").classList.toggle("hide",!ME.owner);
+}
+function gate(){
+  const s=ME.access[K],g=$("gate"),adm='<a class="btn ghost" href="https://t.me/izzatullo_kz" target="_blank" rel="noopener">Admin bilan bog\'lanish</a>';
+  g.classList.remove("hide");$("main").classList.add("hide");
+  if(NET==="tg"){g.innerHTML="<h3>Telegram orqali oching</h3><p>Darslik faqat Marketpluse darslik boti ichida ishlaydi. Botga kiring va «Darslik» tugmasini bosing.</p>"+adm;return}
+  if(NET){g.innerHTML="<h3>Ulanib bo'lmadi</h3><p>"+E(NET)+"</p><button class='btn' id='rt'>Qayta urinish</button>";$("rt").onclick=async()=>{await sync();showCourse(K)};return}
+  if(s==="pending"){g.innerHTML="<h3>⏳ So'rovingiz adminga yuborildi</h3><p>Admin ruxsat berishi bilan darslar shu yerda ochiladi va botdan xabar keladi.</p><button class='btn' id='rt'>Holatni yangilash</button>"+adm;$("rt").onclick=async()=>{$("rt").textContent="Tekshirilmoqda...";await sync();showCourse(K)};return}
+  if(s==="blocked"){g.innerHTML="<h3>⛔ Kirish yopilgan</h3><p>Admin sizning kirishingizni yopgan. Savol bo'lsa, unga yozing.</p>"+adm;return}
+  g.innerHTML="<h3>Kirish kaliti</h3><p>Darslik faqat kurs o'quvchilari uchun. Kurs narxi: <b>$500</b>. To'lovdan keyin admin kalit beradi. Kalitni yozganingizdan so'ng admin so'rovni tasdiqlaydi.</p><input id='code' autocomplete='off' autocapitalize='characters' spellcheck='false' placeholder='MP-XXXX-XXXX-XXXX' aria-label='Kirish kaliti'><button id='unlock' class='btn'>So'rov yuborish</button><div id='err' class='err' role='alert'></div><a class='btn ghost' href='https://t.me/izzatullo_kz' target='_blank' rel='noopener'>Kursni sotib olish: admin</a>";
+  const go=async()=>{const c=$("code").value.trim();if(!c)return;$("unlock").disabled=true;$("unlock").textContent="Yuborilmoqda...";
+    try{await api("key",{code:c});await sync();showCourse(K)}catch(e){$("err").textContent=e.message;$("unlock").disabled=false;$("unlock").textContent="So'rov yuborish"}};
+  $("unlock").onclick=go;$("code").onkeydown=e=>{if(e.key==="Enter")go()};
+}
+async function showCourse(k){
+  K=k;store.set("mp_tab",k);const c=C[k];
+  document.querySelectorAll(".tab[data-k]").forEach(t=>t.classList.toggle("on",t.dataset.k===k));
+  $("h1").innerHTML=c.h;$("sub").textContent=c.sub;$("disc").textContent=c.disc;
+  done=DONE[k]||(DONE[k]=new Set(JSON.parse(store.get(c.dk)||"[]")));
+  L=LS[k]||null;
+  if(!may(k)||NET)return gate();
+  if(!L){$("gate").classList.remove("hide");$("main").classList.add("hide");$("gate").innerHTML="<p style='margin:0'>Darslar yuklanmoqda...</p>";
+    try{const r=await api("lessons",{c:k});if(K!==k)return;
+      if(!r.lessons){$("gate").innerHTML=ME.owner?"<h3>Darslar hali ulanmagan</h3><p>Boshqaruv → Sozlama bo'limida eski kirish kodini bir marta yozib, darslarni ulang.</p>":"<h3>Darslar tayyorlanmoqda</h3><p>Birozdan keyin qayta oching.</p>";return}
+      L=LS[k]=r.lessons;
+    }catch(e){if(K!==k)return;if(e.status===403){await sync();return gate()}NET=e.message;gate();NET="";return}}
+  $("gate").classList.add("hide");$("main").classList.remove("hide");renderList();
+}
+function renderList(){
+  const M=C[K].M;
+  $("list").innerHTML=M.map((m,i)=>`<button class="item ${done.has(i)?"done":""}" data-i="${i}"><div class="num">${done.has(i)?"✓":i+1}</div><div><h4>${m.t}</h4><p>${m.s} · ${m.min} daq</p></div><span class="arr">›</span></button>`).join("");
+  $("list").querySelectorAll(".item").forEach(b=>b.onclick=()=>open(+b.dataset.i));
+  const V=VIDS[K]||[];
+  $("vids").innerHTML=V.length?`<button class="vcard" id="vopen"><div class="num">▶</div><div><h4>Videodarsliklar · ${VT[K].k}</h4><p>${V.length} ta video · ${VT[K].d}</p></div><span class="arr">›</span></button>`:"";
+  if(V.length)$("vopen").onclick=openVideos;
+  $("pc").textContent=done.size+" / 10";$("pb").style.width=(done.size*10)+"%";
+}
+function vmode(on){document.querySelector(".foot").classList.toggle("hide",on)}
+function openVideos(){
+  const V=VIDS[K]||[];vmode(true);
+  $("tt").textContent="Videodarsliklar";
+  $("lesson").innerHTML=`<div class="kicker">${VT[K].k}</div><h2>Videodarsliklar</h2><div class="meta">${VT[K].m}</div><div class="list">`+
+    V.map((v,j)=>`<button class="item" data-j="${j}"><div class="num">${j+1}</div><div><h4>${v.t}</h4><p>${v.s} · ${v.min}</p></div><span class="arr">›</span></button>`).join("")+`</div>`;
+  $("home").classList.add("hide");$("view").classList.remove("hide");window.scrollTo(0,0);
+  $("lesson").querySelectorAll(".item").forEach(b=>b.onclick=()=>openVideo(+b.dataset.j));
+}
+function openVideo(j){
+  const v=(VIDS[K]||[])[j];vmode(true);
+  $("tt").textContent="Video · "+(j+1);
+  $("lesson").innerHTML=`<div class="kicker">${VT[K].o} · ${j+1}-video</div><h2>${v.t}</h2><div class="meta">${v.s} · ${v.min}</div><video class="vid" controls playsinline preload="metadata" controlslist="nodownload" ></video><p class="note" id="vnote"></p><button class="btn ghost" id="vback">← Videolar ro'yxati</button>`;
+  window.scrollTo(0,0);$("vback").onclick=openVideos;api("video",{src:v.src}).then(r=>{const e=document.querySelector(".vid");if(e)e.src=r.url}).catch(e=>{if($("vnote"))$("vnote").textContent=e.message});
+}
+function open(i){
+  cur=i;const l=L[i];vmode(false);
+  $("tt").textContent=({fx:"Forex · ",st:"Aksiya · ",cr:"Kripto · "})[K]+(i+1)+" / 10";
+  $("lesson").innerHTML=`<div class="kicker">${i+1}-dars</div><h2>${l.t}</h2><div class="meta">${l.s} · ${l.min} daqiqa</div>${l.html}`;
+  $("home").classList.add("hide");$("view").classList.remove("hide");$("lesson").classList.add("fade");
+  $("nx").style.display=i<9?"":"none";
+  $("dn").textContent=done.has(i)?"Bajarildi ✓":"Bajardim ✓";
+  window.scrollTo(0,0);
+  $("lesson").querySelectorAll(".spoiler").forEach(s=>s.onclick=()=>s.classList.toggle("on"));
+  if($("calc"))calc();
+  if($("tc"))tcalc();
+}
+function tcalc(){
+  const n=id=>parseFloat(String($(id).value).replace(",","."));
+  const fm=(v,d=2)=>isFinite(v)?v.toLocaleString("en-US",{maximumFractionDigits:d}):"—";
+  const name=()=>$("ta").value?$("ta").selectedOptions[0].textContent:($("tn").value.trim().toUpperCase()||"aktiv");
+  const f=()=>{
+    $("tnl").classList.toggle("hide",!!$("ta").value);
+    const p=n("tp"),u=n("tu"),fee=n("tf")/100,lev=+$("tl").value,tp=n("tt2"),sl=n("ts");
+    const pos=u*lev,q=pos/p,feeIn=pos*fee;
+    const pl=x=>q*(x-p)-feeIn-q*x*fee;
+    const win=pl(tp),loss=pl(sl),rr=loss<0?win/-loss:NaN;
+    const liq=lev>1?p*(1-1/lev):NaN;
+    let h=`<div>Miqdor: <b style="color:var(--ac)">${fm(q,8)} ${name()}</b></div>`+
+      `<div>Pozitsiya hajmi: <b>${fm(pos)} $</b>${lev>1?` (o'zingizniki ${fm(u)} $)`:""}</div>`+
+      `<div>Kirish komissiyasi: <b>${fm(feeIn,4)} $</b></div>`+
+      `<div>Maqsadda: <b style="color:${win>=0?"var(--g)":"var(--r)"}">${win>=0?"+":""}${fm(win)} $</b> (${fm(win/u*100)}%)</div>`+
+      `<div>Stopda: <b style="color:${loss>=0?"var(--g)":"var(--r)"}">${loss>=0?"+":""}${fm(loss)} $</b> (${fm(loss/u*100)}%)</div>`+
+      `<div>R:R: <b>${isFinite(rr)?"1:"+fm(rr):"—"}</b></div>`;
+    if(lev>1){h+=`<div style="color:var(--r)">⚠️ Taxminiy likvidatsiya: <b>${fm(liq)} $</b> — narx ${fm(100/lev,1)}% tushsa, pozitsiya yo'qoladi${isFinite(sl)&&sl<=liq?". Stop likvidatsiyadan pastda — stop ishlamaydi!":""}</div>`;}
+    if(isFinite(sl)&&sl>=p)h+=`<div style="color:var(--r)">Stop kirish narxidan past bo'lishi kerak (sotib olish uchun).</div>`;
+    $("tout").innerHTML=h;
+  };
+  ["ta","tn","tp","tu","tf","tl","tt2","ts"].forEach(id=>{$(id).oninput=f;$(id).onchange=f});
+  $("tlive").onclick=async()=>{
+    const id=$("ta").value;if(!id){$("tlive").textContent="Bu aktiv uchun narxni qo'lda kiriting";return}
+    $("tlive").textContent="Yuklanmoqda...";
+    try{const r=await fetch(`https://api.coingecko.com/api/v3/simple/price?ids=${id}&vs_currencies=usd`);const j=await r.json();const v=j[id].usd;
+      $("tp").value=v;$("tt2").value=+(v*1.06).toPrecision(6);$("ts").value=+(v*0.95).toPrecision(6);f();$("tlive").textContent="Joriy narx olindi ✓";}
+    catch(e){$("tlive").textContent="Narxni olib bo'lmadi — qo'lda kiriting";}
+  };
+  f();
+}
+function calc(){
+  const f=()=>{const b=+$("cb").value,r=+$("cr").value,p=+$("cp").value,s=+$("cs").value;
+    const v=s>0?(b*r/100)/(s*p):0;$("co").textContent=isFinite(v)?(Math.floor(v*100)/100).toFixed(2):"0.00";};
+  ["cb","cr","cp","cs"].forEach(id=>{if($(id))$(id).oninput=f});f();
+}
+$("bk").onclick=()=>{vmode(false);$("view").classList.add("hide");$("home").classList.remove("hide");renderList();window.scrollTo(0,0)};
+$("dn").onclick=()=>{done.add(cur);store.set(C[K].dk,JSON.stringify([...done]));$("dn").textContent="Bajarildi ✓"};
+$("nx").onclick=()=>open(cur+1);
+document.querySelectorAll(".tab").forEach(t=>t.onclick=()=>showCourse(t.dataset.k));
+// ---- Boshqaruv paneli (faqat admin) ----
+let P=null,AT="req",QF="",ARM="";
+const NM={fx:"Forex",st:"Aksiya",cr:"Kripto"},ST={active:"ochiq",pending:"kutmoqda",blocked:"yopilgan"};
+const dt=t=>new Date(t).toLocaleString("ru-RU",{timeZone:"Asia/Tashkent",day:"2-digit",month:"2-digit",year:"2-digit",hour:"2-digit",minute:"2-digit"});
+const pend=()=>P.users.filter(u=>u.access.some(a=>a.status==="pending"));
+async function loadPanel(){P=await api("admin/panel");const n=pend().length;$("acount").textContent=n?n+" ta yangi so'rov bor":"So'rovlar, foydalanuvchilar, kalitlar"}
+const who=u=>`<h4>${E(u.name||"Ismsiz")}</h4><p>${u.username?`<a style="color:#4aa3ff" href="https://t.me/${E(u.username)}" target="_blank" rel="noopener">@${E(u.username)}</a> · `:""}ID ${u.id}</p>`;
+const tags=u=>u.access.map(a=>`<span class="tg ${a.status}">${NM[a.course]}: ${ST[a.status]}</span>`).join("");
+function drawAdmin(){
+  const act=P.users.filter(u=>u.access.some(a=>a.status==="active")).length,n=pend().length;
+  let h=`<div class="big"><div><b>${act}</b>faol o'quvchi</div><div><b>${n}</b>so'rov</div><div><b>${P.users.length}</b>jami kirgan</div></div><div class="atabs" style="grid-template-columns:repeat(4,1fr)">`+[["req","So'rov"],["usr","Odamlar"],["key","Kalitlar"],["set","Sozlama"]].map(([k,t])=>`<button class="tab ${AT===k?"on":""}" data-a="${k}">${t}</button>`).join("")+`</div><div class="err" id="aerr" role="alert"></div>`;
+  if(AT==="req")h+=pend().map(u=>`<div class="u">${who(u)}${tags({access:u.access.filter(a=>a.status==="pending")})}<p>Kalit: ${E(u.access.find(a=>a.status==="pending").code)} · ${dt(u.access.find(a=>a.status==="pending").at)}</p><div class="bt"><button class="sb y" data-do="ok" data-id="${u.id}">✅ Ruxsat</button><button class="sb x" data-do="no" data-id="${u.id}">Rad etish</button></div></div>`).join("")||`<p class="sub">Hozircha yangi so'rov yo'q. Kimdir kalit yozsa, sizga botdan ham xabar keladi.</p>`;
+  if(AT==="usr")h+=`<input id="qf" placeholder="Ism, @username yoki ID" aria-label="Qidirish" value="${E(QF)}" style="margin-bottom:12px"><div id="ul"></div>`;
+  if(AT==="key")h+=`<div class="u"><h4>Yangi kalit</h4><div class="ck">${Object.keys(NM).map(k=>`<label><input type="checkbox" data-c="${k}" checked>${NM[k]}</label>`).join("")}</div><label class="fl">Necha kishi ishlata oladi (0 = cheksiz)<input id="km" type="number" inputmode="numeric" min="0" value="1"></label><label class="fl">Izoh (masalan, o'quvchi ismi)<input id="kn" maxlength="80"></label><label class="fl">Kalit matni (bo'sh qoldirsangiz, o'zi yaratadi)<input id="kc" autocapitalize="characters" maxlength="40"></label><button class="btn" id="kadd">Kalit yaratish</button></div>`+
+    P.keys.map(k=>`<div class="u"><div class="kc">${E(k.code)}</div><p>${k.courses.split(",").map(c=>NM[c]).join(", ")} · ishlatildi: ${k.used}${k.max?" / "+k.max:" (cheksiz)"}${k.note?" · "+E(k.note):""}</p><div class="bt"><button class="sb" data-do="copy" data-id="${E(k.code)}">Nusxalash</button><button class="sb x" data-do="kdel" data-id="${E(k.code)}">${ARM==="kdel"+k.code?"Aniq o'chiraymi?":"O'chirish"}</button></div></div>`).join("");
+  if(AT==="set")h+=`<div class="u"><h4>Darslarni ulash</h4><p>Bir marta qilinadi. Har kurs uchun <b style="color:var(--tx)">eski kirish kodini</b> yozing, darslar serverga ko'chadi.</p>${Object.keys(NM).map(k=>`<label class="fl">${NM[k]} ${P.lessons[k]?"✅ ulangan":"— ulanmagan"}<input data-imp="${k}" autocapitalize="characters" autocomplete="off" placeholder="Eski kod"></label>`).join("")}<button class="btn" id="imp">Ulash</button></div><div class="u"><h4>Bot ulanishi</h4><p>Botda «Darslik» tugmasi yoki /start ishlamasa, bosing.</p><div class="bt"><button class="sb" id="recon">Botni qayta ulash</button></div></div>`;
+  $("abody").innerHTML=h;if(AT==="usr")drawUsers();
+  document.querySelectorAll("[data-a]").forEach(b=>b.onclick=()=>{AT=b.dataset.a;ARM="";drawAdmin()});
+  if($("qf"))$("qf").oninput=()=>{QF=$("qf").value;drawUsers()};
+  if($("kadd"))$("kadd").onclick=()=>act1($("kadd"),async()=>{const cs=[...document.querySelectorAll("[data-c]")].filter(x=>x.checked).map(x=>x.dataset.c);await api("admin/keyadd",{courses:cs,max:$("km").value,note:$("kn").value,code:$("kc").value})});
+  if($("recon"))$("recon").onclick=()=>act1($("recon"),async()=>{const r=await api("admin/connect");if(!r.ok)throw new Error("Ulanmadi: "+(r.error||"noma'lum xato"));return "Bot ulandi ✅"});
+  if($("imp"))$("imp").onclick=()=>act1($("imp"),importLessons);
+  bindDo($("abody"));
+}
+function drawUsers(){
+  const q=QF.trim().toLowerCase().replace(/^@/,""),us=P.users.filter(u=>!q||(u.name+" "+u.username+" "+u.id).toLowerCase().includes(q));
+  $("ul").innerHTML=us.map(u=>{const on=u.access.some(a=>a.status!=="blocked"),bl=u.access.some(a=>a.status==="blocked"),me=u.id===P.owner,arm=ARM==="kick"+u.id;
+    return `<div class="u">${who(u)}${me?'<span class="tg active">admin</span>':tags(u)||'<span class="tg">kalit yozmagan</span>'}<p>Birinchi kirgan: ${dt(u.first)}<br>Oxirgi faollik: ${dt(u.last)}${u.access[0]?"<br>Kalit: "+E([...new Set(u.access.map(a=>a.code))].join(", ")):""}</p>${me||!u.access.length?"":`<div class="bt">${on?`<button class="sb x" data-do="kick" data-id="${u.id}">${arm?"Aniq chiqaraymi?":"⛔ Chiqarib yuborish"}</button>`:""}${bl?`<button class="sb y" data-do="back" data-id="${u.id}">Qayta ruxsat berish</button>`:""}</div>`}</div>`}).join("")||'<p class="sub">Topilmadi.</p>';
+  bindDo($("ul"));
+}
+async function act1(b,fn){const t=b.textContent;b.disabled=true;$("aerr").textContent="";$("aerr").style.color="";try{const m=await fn();await loadPanel();ARM="";drawAdmin();if(m){$("aerr").style.color="var(--ac)";$("aerr").textContent=m}}catch(e){b.disabled=false;b.textContent=t;$("aerr").textContent=e.message;$("aerr").scrollIntoView({block:"center"})}}
+function bindDo(root){root.querySelectorAll("[data-do]").forEach(b=>b.onclick=()=>{
+  const d=b.dataset.do,id=b.dataset.id;
+  if((d==="kick"||d==="kdel")&&ARM!==d+id){ARM=d+id;const y=scrollY;drawAdmin();scrollTo(0,y);return}
+  if(d==="copy"){navigator.clipboard.writeText(id).then(()=>b.textContent="Nusxalandi ✓",()=>b.textContent="Qo'lda nusxalang");return}
+  act1(b,()=>d==="ok"||d==="no"?api("admin/decide",{id,ok:d==="ok"}).then(()=>{}):d==="kick"?api("admin/kick",{id}).then(()=>{}):d==="back"?api("admin/restore",{id}).then(()=>{}):api("admin/keydel",{code:id}).then(()=>{}));
+})}
+const ub=b=>Uint8Array.from(atob(b),c=>c.charCodeAt(0));
+async function importLessons(){
+  const f=[...document.querySelectorAll("[data-imp]")].filter(x=>x.value.trim());if(!f.length)throw new Error("Kamida bitta eski kodni yozing.");
+  const leg=await api("admin/legacy");
+  for(const x of f){const B=leg[x.dataset.imp];let les;
+    try{const base=await crypto.subtle.importKey("raw",new TextEncoder().encode(x.value.trim().toUpperCase()),"PBKDF2",false,["deriveKey"]);
+      const key=await crypto.subtle.deriveKey({name:"PBKDF2",salt:ub(B.s),iterations:B.n,hash:"SHA-256"},base,{name:"AES-GCM",length:256},false,["decrypt"]);
+      les=JSON.parse(new TextDecoder().decode(await crypto.subtle.decrypt({name:"AES-GCM",iv:ub(B.i)},key,ub(B.c))));
+    }catch(e){throw new Error(NM[x.dataset.imp]+": eski kod noto'g'ri.")}
+    await api("admin/import",{c:x.dataset.imp,lessons:les});delete LS[x.dataset.imp]}
+  return "Darslar ulandi ✅";
+}
+$("aopen").onclick=async()=>{$("home").classList.add("hide");$("admin").classList.remove("hide");$("abody").innerHTML='<p class="sub">Yuklanmoqda...</p>';scrollTo(0,0);try{await loadPanel();AT=pend().length?"req":AT;drawAdmin()}catch(e){$("abody").innerHTML='<p class="err">'+E(e.message)+"</p>"}};
+$("abk").onclick=()=>{ARM="";$("admin").classList.add("hide");$("home").classList.remove("hide");showCourse(K)};
+(async()=>{$("gate").classList.remove("hide");$("gate").innerHTML="<p style='margin:0'>Yuklanmoqda...</p>";await sync();showCourse(K);if(ME.owner)loadPanel().catch(()=>{});
+  setInterval(()=>{if(!document.hidden)sync()},60000);document.addEventListener("visibilitychange",()=>{if(!document.hidden)sync()})})();
+</script>
+</body>
+</html>
+

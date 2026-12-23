@@ -1,0 +1,4 @@
+app/public/video/
+.wrangler/
+.dev.vars
+node_modules/

@@ -1,0 +1,11 @@
+{
+  "name": "mpkurs",
+  "main": "app/worker.js",
+  "compatibility_date": "2026-11-01",
+  "build": { "command": "mkdir -p app/public/video && cp video/*.mp4 app/public/video/" },
+  "assets": { "directory": "app/public", "binding": "ASSETS", "run_worker_first": true },
+  "durable_objects": { "bindings": [{ "name": "BAZA", "class_name": "Baza" }] },
+  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["Baza"] }],
+  "vars": { "ADMIN_USERNAME": "izzatullo_kz" },
+  "observability": { "enabled": true }
+}
