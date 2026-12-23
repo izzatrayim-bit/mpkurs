@@ -124,7 +124,8 @@ const C={
  cr:{B:BLOB3,M:META3,ck:"mp_code_cr",dk:"mp_done_cr",h:'Kripto: <span>noldan</span><br>xavfsiz savdogacha',sub:"10 ta dars: Bitcoin va blokcheyndan qonuniy birjada ro'yxatdan o'tish, hamyon xavfsizligi, tahlil va risk menejmentgacha. Har darsda misollar, test va amaliy topshiriq.",disc:"Kriptovalyuta juda yuqori xavfli aktiv. Darslik ta'lim uchun, moliyaviy yoki yuridik maslahat emas. O'zbekistonda kripto operatsiyalarini faqat litsenziyali provayderlar orqali amalga oshiring."}
 };
 let K=/kripto|crypto|#cr/i.test(location.hash)?"cr":/aksiya|stock|#st/i.test(location.hash)?"st":(store.get("mp_tab")||"fx");if(!C[K])K="fx";
-const VIDS={fx:[{t:"Fibonacci darajalari",s:"Oltin zona, kirish, stop loss va take profit",min:"2:15",src:"video/fx-strategiya-1-fibonacci.mp4"},{t:"Support va Resistance",s:"Darajalarni çizish, rol almaşinuvi, kirish va stop loss",min:"2:14",src:"video/fx-strategiya-2-support-resistance.mp4"}]};
+const VIDS={fx:[{t:"Fibonacci darajalari",s:"Oltin zona, kirish, stop loss va take profit",min:"2:15",src:"video/fx-strategiya-1-fibonacci.mp4"},{t:"Support va Resistance",s:"Darajalarni çizish, rol almaşinuvi, kirish va stop loss",min:"2:14",src:"video/fx-strategiya-2-support-resistance.mp4"}],st:[{t:"P/E: aksiya qimmatmi yoki arzon",s:"Formula, ikkita kompaniya misoli, uç qadam va qiymat tuzoği",min:"2:06",src:"video/st-video-1-pe-koeffitsiyenti.mp4"}]};
+const VT={fx:{k:"Strategiyalar",o:"Strategiya",d:"Fibonacci, Support & Resistance va boshqa instrumentlar",m:"Instrumentlarni amalda ishlatish"},st:{k:"Aksiya tahlili",o:"Aksiya",d:"P/E va boshqa tahlil instrumentlari",m:"Aksiyani amalda tahlil qilish"}};
 const LS={},DONE={};
 let L=null,cur=0,done=new Set();
 const ub=b=>Uint8Array.from(atob(b),c=>c.charCodeAt(0));
@@ -156,7 +157,7 @@ function renderList(){
   $("list").innerHTML=M.map((m,i)=>`<button class="item ${done.has(i)?"done":""}" data-i="${i}"><div class="num">${done.has(i)?"✓":i+1}</div><div><h4>${m.t}</h4><p>${m.s} · ${m.min} daq</p></div><span class="arr">›</span></button>`).join("");
   $("list").querySelectorAll(".item").forEach(b=>b.onclick=()=>open(+b.dataset.i));
   const V=VIDS[K]||[];
-  $("vids").innerHTML=V.length?`<button class="vcard" id="vopen"><div class="num">▶</div><div><h4>Videodarsliklar · Strategiyalar</h4><p>${V.length} ta video · Fibonacci, Support & Resistance va boshqa instrumentlar</p></div><span class="arr">›</span></button>`:"";
+  $("vids").innerHTML=V.length?`<button class="vcard" id="vopen"><div class="num">▶</div><div><h4>Videodarsliklar · ${VT[K].k}</h4><p>${V.length} ta video · ${VT[K].d}</p></div><span class="arr">›</span></button>`:"";
   if(V.length)$("vopen").onclick=openVideos;
   $("pc").textContent=done.size+" / 10";$("pb").style.width=(done.size*10)+"%";
 }
@@ -164,7 +165,7 @@ function vmode(on){document.querySelector(".foot").classList.toggle("hide",on)}
 function openVideos(){
   const V=VIDS[K]||[];vmode(true);
   $("tt").textContent="Videodarsliklar";
-  $("lesson").innerHTML=`<div class="kicker">Strategiyalar</div><h2>Videodarsliklar</h2><div class="meta">Instrumentlarni amalda ishlatish</div><div class="list">`+
+  $("lesson").innerHTML=`<div class="kicker">${VT[K].k}</div><h2>Videodarsliklar</h2><div class="meta">${VT[K].m}</div><div class="list">`+
     V.map((v,j)=>`<button class="item" data-j="${j}"><div class="num">${j+1}</div><div><h4>${v.t}</h4><p>${v.s} · ${v.min}</p></div><span class="arr">›</span></button>`).join("")+`</div>`;
   $("home").classList.add("hide");$("view").classList.remove("hide");window.scrollTo(0,0);
   $("lesson").querySelectorAll(".item").forEach(b=>b.onclick=()=>openVideo(+b.dataset.j));
@@ -172,7 +173,7 @@ function openVideos(){
 function openVideo(j){
   const v=(VIDS[K]||[])[j];vmode(true);
   $("tt").textContent="Video · "+(j+1);
-  $("lesson").innerHTML=`<div class="kicker">Strategiya · ${j+1}-video</div><h2>${v.t}</h2><div class="meta">${v.s} · ${v.min}</div><video class="vid" controls playsinline preload="metadata" controlslist="nodownload" src="${v.src}"></video><button class="btn ghost" id="vback">← Videolar ro'yxati</button>`;
+  $("lesson").innerHTML=`<div class="kicker">${VT[K].o} · ${j+1}-video</div><h2>${v.t}</h2><div class="meta">${v.s} · ${v.min}</div><video class="vid" controls playsinline preload="metadata" controlslist="nodownload" src="${v.src}"></video><button class="btn ghost" id="vback">← Videolar ro'yxati</button>`;
   window.scrollTo(0,0);$("vback").onclick=openVideos;
 }
 function open(i){
